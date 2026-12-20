@@ -1,0 +1,9 @@
+{
+  "name": "マイAI切り替えアプリ",
+  "short_name": "AI切替",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": []
+}

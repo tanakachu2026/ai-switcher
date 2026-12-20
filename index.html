@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI切り替えチャット</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; background: #f8fafc; }
+    .card { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 12px; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+    button { background: #2563eb; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    button:disabled { background: #94a3b8; }
+    #reply { white-space: pre-wrap; line-height: 1.6; min-height: 80px; }
+  </style>
+</head>
+<body>
+
+  <h2>AI切り替えアプリ</h2>
+
+  <div class="card">
+    <label>OpenRouter APIキー（端末にのみ保存）</label>
+    <input type="password" id="apiKey" placeholder="sk-or-v1-...">
+
+    <label style="display:block; margin-top:10px;">使うAIモデル</label>
+    <select id="modelSelect">
+      <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (無料)</option>
+      <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (無料)</option>
+      <option value="deepseek/deepseek-r1:free">DeepSeek R1 (無料)</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <textarea id="prompt" rows="3" placeholder="AIに聞きたいことを入力..."></textarea>
+    <button id="sendBtn">送信する</button>
+  </div>
+
+  <div class="card">
+    <strong>AIの返答：</strong>
+    <div id="reply">ここに返答が表示されます。</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
